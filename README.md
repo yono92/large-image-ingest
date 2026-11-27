@@ -7,6 +7,10 @@ Resumable upload SDK for very large inspection images that never touches the ori
 
 Built for semiconductor and industrial inspection, microscopy and satellite imagery, where the uploaded original is a source-of-truth artifact. It validates, hashes, plans chunks, uploads through your transport (tus, S3 multipart, NAS gateway) and verifies the stored file. It never decodes, resizes, recompresses or strips metadata.
 
+<img src="https://raw.githubusercontent.com/yono92/large-image-ingest/main/.github/assets/react-ui.png" alt="First-party React UI after a 12 MiB TIFF upload: validation passed, all bytes acknowledged, stored original verified" width="600">
+
+*The [first-party React UI](docs/react-ui.md) after an upload, from the credential-free [local example](examples/inspection-upload-react/README.md).*
+
 ## Why not just Uppy or tus-js-client?
 
 Keep them for UI and plain transfer. Use this SDK when you must show that the stored file is the original.
@@ -103,7 +107,7 @@ All paths are prefixed with `large-image-ingest/`.
 
 ## Verify the package you install
 
-Releases are published from GitHub Actions through npm Trusted Publishing with npm provenance, starting with 1.9.1. Version 1.9.0 and earlier were published from a maintainer machine without provenance. Check registry signatures and provenance attestations with:
+Releases are published from GitHub Actions with npm provenance (see the [changelog](CHANGELOG.md) for which versions). Check registry signatures and provenance attestations with:
 
 ```bash
 npm audit signatures
