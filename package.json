@@ -1,7 +1,7 @@
 {
   "name": "large-image-ingest",
   "version": "1.10.1",
-  "description": "TypeScript SDK for verifiable, resumable ingestion of very large inspection images without decoding or transforming originals.",
+  "description": "Resumable, checksum-verified upload SDK for very large images (tus, S3 multipart) that never transforms the original and verifies what was stored.",
   "type": "module",
   "license": "MIT",
   "packageManager": "npm@10.8.2",
@@ -160,11 +160,23 @@
     "docs:api": "typedoc"
   },
   "keywords": [
-    "large-image",
-    "image-upload",
+    "large-file-upload",
     "resumable-upload",
-    "chunk-upload",
+    "chunked-upload",
+    "multipart-upload",
+    "file-upload",
+    "image-upload",
+    "tus",
+    "s3",
+    "sha256",
+    "checksum",
+    "file-integrity",
+    "upload-verification",
     "inspection",
+    "microscopy",
+    "satellite-imagery",
+    "tiff",
+    "react",
     "typescript"
   ],
   "publishConfig": {
