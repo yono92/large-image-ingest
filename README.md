@@ -5,7 +5,7 @@
 
 Resumable upload SDK for very large inspection images that never touches the original bytes and proves what was stored.
 
-Built for semiconductor and industrial inspection, microscopy and satellite imagery, where the uploaded original is a source-of-truth artifact. It validates, hashes, plans chunks, uploads through your transport (tus, S3 multipart, NAS gateway) and verifies the stored file. It never decodes, resizes, recompresses or strips metadata.
+Built for semiconductor and industrial inspection, microscopy and satellite imagery, where the uploaded original is a source-of-truth artifact and the input to inspection AI. It validates, hashes, plans chunks, uploads through your transport (tus, S3 multipart, NAS gateway) and verifies the stored file. It never decodes, resizes, recompresses or strips metadata.
 
 <img src="https://raw.githubusercontent.com/yono92/large-image-ingest/main/.github/assets/react-ui.png" alt="First-party React UI after a 12 MiB TIFF upload: validation passed, all bytes acknowledged, stored original verified" width="600">
 
@@ -24,6 +24,20 @@ Keep them for UI and plain transfer. Use this SDK when you must show that the st
 | Manifest | Versioned, with checksums and derivative references | None | None |
 
 Uppy can still be your UI: see [the Uppy integration](docs/integrations/uppy.md).
+
+## For inspection AI data pipelines
+
+This SDK is the ingest layer in front of defect-detection training and inference, not a model library. What it gives an AI pipeline today:
+
+| Pipeline problem | What the SDK does |
+| --- | --- |
+| Recompression or resizing erases faint defect signals | Originals are never decoded, resized or recompressed |
+| The same image enters a dataset twice under different names | Whole-file SHA-256 identifies content, not filenames |
+| A corrupted stored file silently joins the training set | Stored-file verification is separate from transfer completion |
+| Tiles fed to a model lose track of their source | Tile and other derivatives reference the original's identity |
+| An audit asks which exact images a model saw | Versioned manifests and [provenance](docs/provenance.md) record identity and history |
+
+Dataset export, patch source regions and model-output records are being specified in [feature 029](specs/029-inspection-ai-lineage/spec.md).
 
 ## Install
 

@@ -2,6 +2,15 @@
 
 This roadmap captures minor-release work after 1.0.0. Items here are not committed implementation scope until they have their own Spec Kit artifacts.
 
+## Next - Inspection AI Data Lineage
+
+Position the SDK as the ingest layer for inspection AI pipelines. Spec Kit artifact: [Inspection AI lineage](../specs/029-inspection-ai-lineage/spec.md).
+
+- [x] State in the README what the SDK already gives AI pipelines, without claiming model features.
+- [ ] Record the source region of a patch or tile cut from an original.
+- [ ] Record model outputs as derivatives linked to the original and the model version.
+- [ ] Export a verified dataset listing that training code in any language can read.
+
 ## 1.9.0–1.10.1 Included - Hash Performance, Release Integrity And Scope
 
 Work through 1.10 only makes existing behavior faster, verifiable and easier to adopt; 1.10.0's one new option, `overlapChecksum`, removes the wait for hashing.
