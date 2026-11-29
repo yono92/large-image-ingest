@@ -15,6 +15,7 @@
 - Q: How does Python training code read the listing? → A: Publish a language-neutral schema only; this repository ships no Python package.
 - Q: What does a model-output record hold? → A: A storage reference to the prediction file plus a bounded summary (per-class counts and maximum score).
 - Q: Are ground-truth label references in scope? → A: Yes, as references in the same shape as model outputs.
+- Planning note: SC-003 amended because duplicate detection (FR-004) must remember one content identity per listed original; see research R5.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -129,7 +130,7 @@ As a team curating a training set, I can record a reference to the ground-truth 
 
 - **SC-001**: In covered tests, 100% of unverified or failed-verification originals are excluded from a default listing and counted by reason.
 - **SC-002**: A listing produced by the SDK validates against the published schema with a generic JSON Schema validator and no SDK code.
-- **SC-003**: Exporting 50,000 originals keeps peak memory within a fixed bound that does not grow with the count.
+- **SC-003**: Exporting 50,000 originals keeps heap growth under 64 MB; memory grows only by one content identity per listed original, never with manifest or derivative contents.
 - **SC-004**: Every patch-region, model-output and label-reference test leaves original identity, checksum, size, media type and preservation policy unchanged.
 - **SC-005**: A developer can go from a model output or label to the exact region on the original in one lookup per link, with no filename matching.
 - **SC-006**: Default verification commands pass without models, GPUs, credentials or network services.
