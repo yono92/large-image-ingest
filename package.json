@@ -1,6 +1,6 @@
 {
   "name": "large-image-ingest",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "description": "Resumable, checksum-verified upload SDK for very large images (tus, S3 multipart) that never transforms the original and verifies what was stored.",
   "type": "module",
   "license": "MIT",

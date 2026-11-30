@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-30
 
-**Status**: Draft
+**Status**: Implemented for 1.11.0
 
 **Input**: User description: "Make the library strong for image inspection AI: record where patches come from, record model outputs against the original and model version, and export a verified dataset listing that AI training code can read."
 

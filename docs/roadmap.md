@@ -2,7 +2,7 @@
 
 This roadmap captures minor-release work after 1.0.0. Items here are not committed implementation scope until they have their own Spec Kit artifacts.
 
-## Next - Inspection AI Data Lineage
+## 1.11.0 Included - Inspection AI Data Lineage
 
 Position the SDK as the ingest layer for inspection AI pipelines. Spec Kit artifact: [Inspection AI lineage](../specs/029-inspection-ai-lineage/spec.md).
 
