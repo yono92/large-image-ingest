@@ -37,7 +37,7 @@ This SDK is the ingest layer in front of defect-detection training and inference
 | Tiles fed to a model lose track of their source | Tile and other derivatives reference the original's identity |
 | An audit asks which exact images a model saw | Versioned manifests and [provenance](docs/provenance.md) record identity and history |
 
-Dataset export, patch source regions and model-output records are being specified in [feature 029](specs/029-inspection-ai-lineage/spec.md).
+With the Experimental `lineage` subpath, record where each patch was cut from the original, which model version produced which output, and which label set version applies, then export a verified-only JSON Lines dataset listing that Python reads against a [published schema](schemas/dataset-listing.v1.schema.json). See [Inspection AI lineage](docs/lineage.md).
 
 ## Install
 
@@ -114,7 +114,7 @@ To stop waiting for the hash at all, set `overlapChecksum: true` on a sequential
 | Tier | Import paths | Promise |
 | --- | --- | --- |
 | Stable | `core`, `browser`, `transport-tus`, `transport-s3`, `node`, `react`, `tiff` | Semver: breaking changes only in a major release |
-| Experimental | `provenance`, `preservation`, `profiles`, `workflow`, `conformance`, `react-ui` | May change in a minor release; changes are listed in the [changelog](CHANGELOG.md). Exports carry an `@experimental` TSDoc tag |
+| Experimental | `lineage`, `provenance`, `preservation`, `profiles`, `workflow`, `conformance`, `react-ui` | May change in a minor release; changes are listed in the [changelog](CHANGELOG.md). Exports carry an `@experimental` TSDoc tag |
 | Compatibility | root `large-image-ingest` | Re-exports `core` plus the tus and S3 transports |
 
 All paths are prefixed with `large-image-ingest/`.
@@ -130,6 +130,7 @@ npm audit signatures
 ## Documentation
 
 - [API reference](https://yono92.github.io/large-image-ingest/): every export of every import path, generated from the source
+- [Inspection AI lineage](docs/lineage.md): patch regions, model outputs, label references and verified dataset export
 - [Feature guide](docs/guide.md): checksums, parallel upload, provenance, preservation, profiles, React, TIFF, derivatives, transports, verification commands
 - [Quickstart and API examples](docs/quickstart.md)
 - [Verified ingest workflow](docs/verified-ingest-workflow.md)

@@ -289,7 +289,7 @@ function failureIsUnsafe(failure: { code: string; message: string }): boolean {
   return containsUnsafeValue(failure.code) || containsUnsafeValue(failure.message);
 }
 
-function containsUnsafeValue(value: unknown): boolean {
+export function containsUnsafeValue(value: unknown): boolean {
   if (typeof value === "string") {
     return UNSAFE_VALUE_PATTERNS.some((pattern) => pattern.test(value));
   }

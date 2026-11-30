@@ -4,7 +4,7 @@ import { configDefaults, defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: [
-      ...["workflow", "profiles", "provenance", "node"].map(name => ({
+      ...["workflow", "profiles", "provenance", "lineage", "node"].map(name => ({
         find: `large-image-ingest/${name}`,
         replacement: fileURLToPath(new URL(`./src/${name}.ts`, import.meta.url))
       })),

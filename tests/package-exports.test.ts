@@ -35,6 +35,12 @@ describe("package exports", () => {
         import: "./dist/esm/conformance.js",
         require: "./dist/cjs/conformance.js"
       },
+      "./lineage": {
+        types: "./dist/esm/lineage.d.ts",
+        import: "./dist/esm/lineage.js",
+        require: "./dist/cjs/lineage.js"
+      },
+      "./schemas/dataset-listing.v1.schema.json": "./schemas/dataset-listing.v1.schema.json",
       "./provenance": {
         types: "./dist/esm/provenance.d.ts",
         import: "./dist/esm/provenance.js",
@@ -87,7 +93,7 @@ describe("package exports", () => {
         require: "./dist/cjs/tiff.js"
       }
     });
-    expect(packageJson.files).toEqual(expect.arrayContaining(["dist", "docs", "examples"]));
+    expect(packageJson.files).toEqual(expect.arrayContaining(["dist", "docs", "examples", "schemas"]));
     expect(packageJson.bin).toEqual({
       "large-image-ingest-minimal": "dist/examples/onboarding/minimal-upload.mjs",
       "large-image-ingest-verified": "dist/examples/onboarding/verified-workflow.mjs"
@@ -112,6 +118,7 @@ describe("package exports", () => {
     expect(packageJson.version).toBe("1.10.1");
     expect(packageJson.exports).toHaveProperty(".");
     expect(packageJson.exports).toHaveProperty("./core");
+    expect(packageJson.exports).toHaveProperty("./lineage");
     expect(packageJson.exports).toHaveProperty("./provenance");
     expect(packageJson.exports).toHaveProperty("./preservation");
     expect(packageJson.exports).toHaveProperty("./profiles");

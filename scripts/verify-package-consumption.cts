@@ -9,6 +9,7 @@ async function main() {
   const esmCore = await import("large-image-ingest/core");
   const esmBrowser = await import("large-image-ingest/browser");
   const esmConformance = await import("large-image-ingest/conformance");
+  const esmLineage = await import("large-image-ingest/lineage");
   const esmProvenance = await import("large-image-ingest/provenance");
   const esmPreservation = await import("large-image-ingest/preservation");
   const esmProfiles = await import("large-image-ingest/profiles");
@@ -22,6 +23,7 @@ async function main() {
   const cjs = runtimeRequire("large-image-ingest");
   const cjsCore = runtimeRequire("large-image-ingest/core");
   const cjsConformance = runtimeRequire("large-image-ingest/conformance");
+  const cjsLineage = runtimeRequire("large-image-ingest/lineage");
   const cjsProvenance = runtimeRequire("large-image-ingest/provenance");
   const cjsPreservation = runtimeRequire("large-image-ingest/preservation");
   const cjsProfiles = runtimeRequire("large-image-ingest/profiles");
@@ -45,6 +47,8 @@ async function main() {
   assert.equal(typeof esmBrowser.createBrowserWorkerChecksumExecutor, "function");
   assert.equal(typeof esmConformance.runTransportConformance, "function");
   assert.equal(esmConformance.TRANSPORT_CONFORMANCE_CATALOG.scenarios.length, 10);
+  assert.equal(typeof esmLineage.createDatasetListing, "function");
+  assert.equal(esmLineage.DATASET_LISTING_SCHEMA_VERSION, "large-image-ingest.dataset-listing.v1");
   assert.equal(typeof esmProvenance.createIngestProvenanceRecorder, "function");
   assert.equal(esmProvenance.INGEST_PROVENANCE_SCHEMA_VERSION, "large-image-ingest.provenance.v1");
   assert.equal(typeof esmPreservation.evaluatePreservationMapping, "function");
@@ -86,6 +90,8 @@ async function main() {
   assert.equal(typeof cjsCore.createIngestSession, "function");
   assert.equal(typeof cjsConformance.runTransportConformance, "function");
   assert.equal(cjsConformance.TRANSPORT_CONFORMANCE_CATALOG.scenarios.length, 10);
+  assert.equal(typeof cjsLineage.createDatasetListing, "function");
+  assert.equal(runtimeRequire("large-image-ingest/schemas/dataset-listing.v1.schema.json").properties.schemaVersion.const, cjsLineage.DATASET_LISTING_SCHEMA_VERSION);
   assert.equal(typeof cjsProvenance.createIngestProvenanceRecorder, "function");
   assert.equal(cjsProvenance.INGEST_PROVENANCE_SCHEMA_VERSION, "large-image-ingest.provenance.v1");
   assert.equal(typeof cjsPreservation.evaluatePreservationMapping, "function");

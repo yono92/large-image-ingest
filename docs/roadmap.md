@@ -7,9 +7,11 @@ This roadmap captures minor-release work after 1.0.0. Items here are not committ
 Position the SDK as the ingest layer for inspection AI pipelines. Spec Kit artifact: [Inspection AI lineage](../specs/029-inspection-ai-lineage/spec.md).
 
 - [x] State in the README what the SDK already gives AI pipelines, without claiming model features.
-- [ ] Record the source region of a patch or tile cut from an original.
-- [ ] Record model outputs as derivatives linked to the original and the model version.
-- [ ] Export a verified dataset listing that training code in any language can read.
+- [x] Record the source region of a patch or tile cut from an original.
+- [x] Record model outputs as derivatives linked to the original and the model version.
+- [x] Reference ground-truth label sets by name and version.
+- [x] Export a verified dataset listing that training code in any language can read.
+- [ ] Collect an inspection AI team's feedback before promoting `lineage` to Stable.
 
 ## 1.9.0–1.10.1 Included - Hash Performance, Release Integrity And Scope
 

@@ -12,7 +12,7 @@ export const MODEL_OUTPUT_SUMMARY_MAX_CLASSES = 64;
 
 ## Record builders
 
-Each returns a `DerivativeManifest` to pass to the existing `attachDerivative` from `large-image-ingest/core`. Builders throw `LargeImageIngestError` with the first blocking `lineage.*` code, so an invalid record is never attached (spec US2 scenario 2).
+Each returns a `DerivativeManifest` to pass to the existing `attachDerivative` from `large-image-ingest/core`. Builders throw `LineageError` (own class, like other Experimental subpaths, so the Stable `IngestErrorCode` union is unchanged) with the first blocking `lineage.*` code, so an invalid record is never attached (spec US2 scenario 2). Unsafe storage references still throw the core `LargeImageIngestError`.
 
 ```ts
 export type LineageInput = "original" | { derivativeId: string };
@@ -94,7 +94,7 @@ export function serializeDatasetListingRecord(record: DatasetListingRecord): str
 
 - Pulls one item at a time; holds one content key per listed original (research R5).
 - Runs `validateManifestDerivatives` and `validateManifestLineage`; any error excludes the original as `lineage-invalid`.
-- Records satisfy `schemas/dataset-listing.v1.schema.json`, shipped in the package and exported as `large-image-ingest/schemas/dataset-listing.v1.schema.json`.
+- Records satisfy [`schemas/dataset-listing.v1.schema.json`](../../../schemas/dataset-listing.v1.schema.json) (moved there from this directory during implementation), shipped in the package and exported as `large-image-ingest/schemas/dataset-listing.v1.schema.json`.
 
 ## Unchanged
 

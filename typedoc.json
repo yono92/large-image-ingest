@@ -12,6 +12,7 @@
     "src/react-ui.ts",
     "src/tiff.ts",
     "src/workflow.ts",
+    "src/lineage.ts",
     "src/provenance.ts",
     "src/preservation.ts",
     "src/profiles.ts",

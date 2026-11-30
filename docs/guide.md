@@ -33,6 +33,7 @@ The refreshed credential-free adoption comparison uses the verified-workflow fac
 - Content-bound v0.3 sequential and v0.4 sparse-parallel resume records with durable chunk receipts and safe v0.1/v0.2 readers
 - Safe diagnostics helpers for logs, telemetry, support traces, and recovery UI
 - Derivative references for previews, thumbnails, tiles, metadata enrichments, and custom outputs
+- Opt-in inspection AI lineage: patch source regions, model outputs, ground-truth label references, and a verified JSON Lines dataset listing with a published schema
 - Browser-safe tus and S3 multipart transport helpers
 - Server-side NAS gateway and stored-file verification helpers under the Node subpath
 - Versioned, evidence-driven S3/tus/NAS conformance reports and an explicit real-target qualification path
@@ -53,6 +54,7 @@ large-image-ingest
 large-image-ingest/core
 large-image-ingest/browser
 large-image-ingest/conformance
+large-image-ingest/lineage
 large-image-ingest/provenance
 large-image-ingest/preservation
 large-image-ingest/profiles
@@ -69,6 +71,7 @@ large-image-ingest/tiff
 - Use `large-image-ingest/core` for framework-agnostic browser-safe core APIs.
 - Use the ESM-only `large-image-ingest/browser` subpath for the packaged Worker checksum executor.
 - Use `large-image-ingest/conformance` for the versioned scenario catalog, runner, target types, and untrusted-report validator.
+- Use `large-image-ingest/lineage` to record patch regions, model outputs and label references, and export a verified dataset listing for AI training. See [Inspection AI lineage](lineage.md).
 - Use `large-image-ingest/provenance` for durable lifecycle evidence that remains separate from sensitive resume state.
 - Use `large-image-ingest/preservation` to map and export one verified ingest as a new BagIt 1.0 package or OCFL 1.1 v1 object.
 - Use `large-image-ingest/profiles` for explicitly selected domain baselines, derived organization policies, and safe profile evaluation.

@@ -61,12 +61,13 @@ The label file is `derivative.storage`.
 | `lineage.input.unsupported` | error | `input` derivative is not preview, thumbnail or tile |
 | `lineage.model.missing` | error | Model name or version missing or out of length |
 | `lineage.label_set.missing` | error | Label set name or version missing or out of length |
+| `lineage.labeler.invalid` | error | `labelerRef` empty or over 128 characters |
 | `lineage.summary.invalid` | error | Over 64 classes, duplicate label, negative or non-integer count, score outside 0–1 |
 | `lineage.value.unsafe` | error | A string field matches an unsafe pattern |
 
 ## Dataset listing record (one JSON line)
 
-Schema: [dataset-listing.v1.schema.json](contracts/dataset-listing.v1.schema.json).
+Schema: [dataset-listing.v1.schema.json](../../schemas/dataset-listing.v1.schema.json).
 
 | Field | Source |
 | --- | --- |
@@ -92,10 +93,10 @@ Not included: original filename, fingerprint, upload and resume state, provenanc
 ## Export decision per original
 
 ```text
-lineage or derivative validation has errors  → excluded: lineage-invalid
-no whole-file checksum                       → excluded: checksum-missing
+no whole-file SHA-256                        → excluded: checksum-missing
 verification.ok === false                    → excluded: verification-failed
 no verification and not includeUnverified    → excluded: unverified
+lineage or derivative validation has errors  → excluded: lineage-invalid
 content already listed                       → duplicate
 otherwise                                    → record (verified | unverified)
 ```

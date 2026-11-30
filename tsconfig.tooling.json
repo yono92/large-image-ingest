@@ -20,6 +20,9 @@
       "large-image-ingest/profiles": [
         "./src/profiles.ts"
       ],
+      "large-image-ingest/lineage": [
+        "./src/lineage.ts"
+      ],
       "large-image-ingest/provenance": [
         "./src/provenance.ts"
       ],

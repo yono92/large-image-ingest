@@ -16,7 +16,7 @@ Add an Experimental, browser-safe `large-image-ingest/lineage` subpath that reco
 
 **Storage**: N/A. Lineage lives inside existing manifests; the listing is written by the caller
 
-**Testing**: Vitest unit tests; Ajv schema conformance; a heap-growth test for 50,000 synthetic manifests
+**Testing**: Vitest unit tests; Ajv schema conformance; a heap-growth script for 50,000 synthetic manifests
 
 **Target Platform**: Browser and Node.js (no Node imports in the subpath)
 
@@ -53,8 +53,7 @@ specs/029-inspection-ai-lineage/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/
-│   ├── lineage-api.md
-│   └── dataset-listing.v1.schema.json   # moved to schemas/ during implementation
+│   └── lineage-api.md                   # schema moved to /schemas during implementation
 └── tasks.md                             # next: speckit-tasks
 ```
 
@@ -73,10 +72,11 @@ schemas/
 └── dataset-listing.v1.schema.json
 
 tests/
-├── lineage-records.test.ts
-├── lineage-validation.test.ts
-├── lineage-listing.test.ts      # includes Ajv conformance and compatibility (quickstart 1, 5)
-└── lineage-memory.test.ts       # opt-in via npm run test:lineage-memory (quickstart 4)
+├── lineage-records.test.ts      # builders and validation (quickstart 2, 3)
+└── lineage-listing.test.ts      # export, Ajv conformance and compatibility (quickstart 1, 5)
+
+scripts/
+└── check-lineage-memory.mts     # opt-in via npm run test:lineage-memory (quickstart 4)
 
 docs/lineage.md                  # feature guide page
 ```

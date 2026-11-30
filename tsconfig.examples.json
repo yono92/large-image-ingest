@@ -7,6 +7,7 @@
       "large-image-ingest": ["./src/index.ts"],
       "large-image-ingest/core": ["./src/core.ts"],
       "large-image-ingest/conformance": ["./src/conformance.ts"],
+      "large-image-ingest/lineage": ["./src/lineage.ts"],
       "large-image-ingest/provenance": ["./src/provenance.ts"],
       "large-image-ingest/preservation": ["./src/preservation.ts"],
       "large-image-ingest/profiles": ["./src/profiles.ts"],

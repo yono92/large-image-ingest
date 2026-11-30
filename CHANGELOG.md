@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the Experimental `large-image-ingest/lineage` subpath for inspection AI pipelines: record patch source regions, model outputs (model name, version, bounded class summary) and ground-truth label references as derivatives, validate them with typed `lineage.*` codes, and stream a verified-only JSON Lines dataset listing. The listing schema ships at `large-image-ingest/schemas/dataset-listing.v1.schema.json`. Lineage is stored in `derivative.metadata.lineage`; core types and behavior are unchanged.
+- Position the README for inspection AI data pipelines.
 - Create the GitHub Release from the version's CHANGELOG section after a tagged npm publish; the release workflow now fails before publishing when that section is missing. Releases for 1.9.0–1.10.1 were added by hand.
 
 ## 1.10.1 - 2026-11-20
