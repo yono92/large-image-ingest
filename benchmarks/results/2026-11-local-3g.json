@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "large-image-ingest.benchmark.v1",
+  "createdAt": "2026-11-30T06:00:58.368Z",
+  "packageVersion": "1.11.0",
+  "sourceCommit": "c7f8ee6ea566",
+  "environment": {
+    "platform": "darwin",
+    "release": "27.2.0",
+    "architecture": "arm64",
+    "nodeVersion": "v22.14.0",
+    "cpuModel": "Apple M5",
+    "logicalCpuCount": 10,
+    "totalMemoryBytes": 34359738368
+  },
+  "configuration": {
+    "sizeBytes": 3221225472,
+    "sizeMiB": 3072,
+    "chunkSizeBytes": 67108864,
+    "chunkSizeMiB": 64,
+    "checksumChunkSizeBytes": 4194304,
+    "failAfterChunks": 2
+  },
+  "timingsMs": {
+    "fixtureGeneration": 1266.32,
+    "checksumAndManifest": 7499.62,
+    "interruptedUpload": 196.28,
+    "resumedUpload": 12802.98,
+    "transferTotal": 12999.26,
+    "total": 22764.75
+  },
+  "throughputMiBPerSecond": {
+    "checksumAndManifest": 409.62,
+    "transfer": 236.32,
+    "endToEnd": 134.95
+  },
+  "memoryPeakBytes": {
+    "rss": 249462784,
+    "heapUsed": 13735104,
+    "external": 103291009,
+    "arrayBuffers": 99581170
+  },
+  "recovery": {
+    "interruptionObserved": true,
+    "durableRecordStatusAfterFailure": "failed",
+    "acknowledgedBytesBeforeResume": 134217728,
+    "acknowledgedChunksBeforeResume": 2,
+    "totalReceivedBytes": 3221225472,
+    "duplicateReceivedBytes": 0,
+    "completeCalls": 1,
+    "finalRecordStatus": "completed"
+  },
+  "integrity": {
+    "generatedChecksumMatchedManifest": true,
+    "targetVerifiedBeforePromotion": true,
+    "targetVerifiedAfterPromotion": true,
+    "sourceAndTargetSizeMatched": true
+  },
+  "reproduction": "npm run benchmark:local -- --size-mib 3072 --chunk-mib 64",
+  "limitations": [
+    "Measurements use a local loopback HTTP target and local filesystem, not a remote provider.",
+    "Process memory includes the benchmark client and reference server in one Node.js process.",
+    "The local Node file-backed Blob harness rejects sizes of 4 GiB or larger because current runtime sizes and offsets are truncated.",
+    "Throughput varies by CPU, filesystem, runtime, power policy, and other system load."
+  ]
+}

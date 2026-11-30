@@ -10,6 +10,23 @@ The separate adoption-evidence runner compares the built verified-workflow bindi
 
 The SDK fixture owns 2 of 14 lifecycle responsibilities and 5 explicit configuration decisions, versus 14 responsibilities and 12 decisions in each generic fixture: reductions of 85.71% and 58.33% under unweighted frozen counts. The physical source-line result goes the other way and is retained: 250 workflow-binding lines versus 151 raw-tus and 154 raw-S3 lines. See [Comparative adoption evidence](adoption-evidence.md) and the [raw report](../benchmarks/results/2026-10-typescript-adoption-evidence.json) for boundaries, numerators, denominators, revisions, and limitations.
 
+## November 2026 Rerun
+
+Measured on November 30, 2026 from the released 1.11.0 commit (`c7f8ee6ea566`) on Node.js 22.14.0, macOS 27.2 arm64, Apple M5 with 10 logical CPUs, and 32 GiB system memory, with the default built-in JavaScript checksum:
+
+| Item | 1 GiB run | 3 GiB run |
+| --- | ---: | ---: |
+| Upload chunk size | 8 MiB | 64 MiB |
+| SHA-256 and manifest | 2,512.04 ms / 407.64 MiB/s | 7,499.62 ms / 409.62 MiB/s |
+| HTTP transfer including resume | 5,271.03 ms / 194.27 MiB/s | 12,999.26 ms / 236.32 MiB/s |
+| Peak JavaScript heap | 14.55 MiB | 13.10 MiB |
+| Peak RSS | 212.97 MiB | 237.91 MiB |
+| Acknowledged bytes retransmitted | 0 | 0 |
+| Remote completion calls | 1 | 1 |
+| Stored-file SHA-256 verification | Passed | Passed |
+
+Raw results: [1 GiB](../benchmarks/results/2026-11-local-1g.json) and [3 GiB](../benchmarks/results/2026-11-local-3g.json). Hashing is about three times faster than the September rerun because of the 1.9.0 built-in SHA-256 changes; the Node-only `createNodeChecksumExecutor` was not used and is faster still.
+
 ## September 2026 Rerun
 
 Feature 019 verification on September 7, 2026 used the pre-release Feature 019 working tree based on 1.6.0, before the package metadata was advanced to 1.7.0. It ran on Node.js 22.14.0, macOS 26.6 arm64, Apple M5 with 10 logical CPUs, and 32 GiB system memory:

@@ -85,6 +85,20 @@ npm exec --no -- large-image-ingest-verified
 
 Use `pnpm exec`, `yarn run` or `bun run` in place of `npm exec --no --`. See [the example instructions](examples/onboarding/README.md).
 
+## Large-file results
+
+One run of the repository's reference harness on 1.11.0. It hashes the file and creates the manifest, uploads over loopback HTTP into a filesystem target, forces an interruption after two acknowledged chunks, resumes from the durable record and verifies the stored file.
+
+| | 1 GiB, 8 MiB chunks | 3 GiB, 64 MiB chunks |
+| --- | ---: | ---: |
+| SHA-256 and manifest | 2.5 s (408 MiB/s) | 7.5 s (410 MiB/s) |
+| Upload including interruption and resume | 5.3 s (194 MiB/s) | 13.0 s (236 MiB/s) |
+| Peak JavaScript heap | 14.6 MiB | 13.1 MiB |
+| Acknowledged bytes sent again after resume | 0 | 0 |
+| Stored file matches the manifest SHA-256 | Yes | Yes |
+
+The heap stays flat while the file triples, because the file is read in slices and never loaded whole. Measured on an Apple M5 with Node.js 22.14.0 and the default built-in hashing. Loopback throughput measures the SDK, not your network or storage. Node's file-backed Blob limits this harness to files under 4 GiB. See [benchmarks](docs/benchmarks.md) for the method, raw results and limits.
+
 ## Faster hashing
 
 Hashing happens before upload, so its speed is the wait users see. Pick an executor for your runtime:
